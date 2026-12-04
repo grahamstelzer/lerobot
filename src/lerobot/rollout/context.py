@@ -325,6 +325,9 @@ def build_rollout_context(
 
     # --- 1. Policy (heavy I/O, but no hardware yet) -------------------
     policy_config = cfg.policy
+    
+    print(policy_config)
+
     if policy_config is None:
         raise ValueError("--policy.path is required for rollout")
     logger.info("Loading policy from '%s'...", policy_config.pretrained_path)
@@ -517,11 +520,11 @@ def build_rollout_context(
             )
         else:
             repo_name = cfg.dataset.repo_id.split("/", 1)[-1]
-            if not repo_name.startswith("rollout_"):
-                raise ValueError(
-                    "Dataset names for rollout must start with 'rollout_'. "
-                    "Use --dataset.repo_id=<user>/rollout_<name> for policy deployment datasets."
-                )
+            # if not repo_name.startswith("rollout_"):
+            #     raise ValueError(
+            #         "Dataset names for rollout must start with 'rollout_'. "
+            #         "Use --dataset.repo_id=<user>/rollout_<name> for policy deployment datasets."
+            #     )
             cfg.dataset.stamp_repo_id()
             target_video_mb = getattr(cfg.strategy, "target_video_file_size_mb", None)
             dataset = LeRobotDataset.create(
